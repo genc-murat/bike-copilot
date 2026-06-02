@@ -1,0 +1,39 @@
+<uiView>
+  <div id="suuntoplus">
+    <div class="cm-fg" style="width:100%;height:10%;top:8%;">
+      <div class="sp-t-s p-hc" style="top:calc(50% - 50%e);">
+        <eval input="/Zapp/{zapp_index}/Output/enduranceStatus" outputFormat="Text" default="STABLE"/>
+      </div>
+    </div>
+    <div class="cm-mid sp-t-s f-num" style="top:calc(22% - 50%e);left:calc(14% - 50%e);" optional>
+      TRIMP <eval input="/Zapp/{zapp_index}/Output/rideStress" outputFormat="Text" default="0"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(22% - 50%e);left:calc(50% - 50%e);" optional>
+      ◇<eval input="/Zapp/{zapp_index}/Output/pacingIndex" outputFormat="Text" default="2"/>
+    </div>
+    <div class="cm-mid sp-t-s f-num" style="top:calc(22% - 50%e);left:calc(86% - 50%e);" optional>
+      STR <eval input="/Zapp/{zapp_index}/Output/cumulativeStress" outputFormat="Text" default="0"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(38% - 50%e);left:calc(50% - 50%e);" optional>
+      DEC <eval input="/Zapp/{zapp_index}/Output/decouplePct" outputFormat="Text" default="0"/>%
+    </div>
+    <div class="cm-mid sp-t-s f-num" style="top:calc(54% - 50%e);left:calc(30% - 50%e);" optional>
+      EF <eval input="/Zapp/{zapp_index}/Output/efficiencyFactor" outputFormat="Text" default="0"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(54% - 50%e);left:calc(70% - 50%e);" optional>
+      <eval input="/Zapp/{zapp_index}/Output/hrRecoveryRate" outputFormat="Text" default="0"/>↓
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(70% - 50%e);left:calc(50% - 50%e);" optional>
+      HR <eval input="/Zapp/{zapp_index}/Output/calibratedMaxHR" outputFormat="Text" default="185"/>
+    </div>
+    <div class="cm-bg" style="width:92%;left:4%;height:12%;top:calc(86% - 50%e);">
+      <div class="sp-t-s p-hc" style="top:calc(40% - 50%e);">
+        <!-- 24=HR CAL 25=EFF LOW 26=CAD HIGH 27=VAM LOW
+             28=EFF GOOD 29=CAD GOOD 30=REC GOOD 31=REC POOR
+             32=THERMAL 33=SWEAT 34=PERF DROP 35=REC NEED -->
+        <eval input="/Zapp/{zapp_index}/Output/recommendation" outputFormat="Text" default="0"/>
+      </div>
+      <div class="sp-t-s p-hc" style="top:calc(80% - 50%e);">○ ○ ● ○</div>
+    </div>
+  </div>
+</uiView>

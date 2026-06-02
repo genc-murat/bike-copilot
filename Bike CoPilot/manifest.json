@@ -1,0 +1,43 @@
+{
+  "name": "Bike CoPilot",
+  "version": "1.0",
+  "author": "Murat Genc",
+  "description": "Smart cycling copilot - pacing, hydration, nutrition & fatigue management",
+  "type": "feature",
+  "usage": "workout",
+  "modificationTime": 1780385488,
+  "in": [
+    { "name": "Duration", "source": "Activity/Move/-1/Duration/Current", "type": "subscribe" },
+    { "name": "HeartRate", "source": "Activity/Move/-1/HeartRate/Current", "type": "subscribe" },
+    { "name": "Speed", "source": "Activity/Move/-1/Speed/Current", "type": "subscribe" },
+    { "name": "Cadence", "source": "Activity/Move/-1/Cadence/Current", "type": "subscribe" },
+    { "name": "Altitude", "source": "Activity/Move/-1/Altitude/Current", "type": "subscribe" },
+    { "name": "Distance", "source": "Activity/Move/-1/Distance/Current", "type": "subscribe" },
+    { "name": "Age", "source": "/Fusion/User/Age", "type": "subscribe" },
+    { "name": "Weight", "source": "/Fusion/User/Weight", "type": "subscribe" },
+    { "name": "RestingHR", "source": "/Fusion/User/RestingHR", "type": "subscribe" },
+    { "name": "MaxHR", "source": "System/User/MaxHR", "type": "subscribe" }
+  ],
+  "out": [
+    { "name": "enduranceStatus" },
+    { "name": "currentHR" },
+    { "name": "cardiacDrift" },
+    { "name": "fuelWaterTimer" },
+    { "name": "fuelCarbsTimer" },
+    { "name": "climbDetected" },
+    { "name": "climbGradient" },
+    { "name": "totalAscent" },
+    { "name": "rideStress" },
+    { "name": "recommendation" },
+    { "name": "pacingIndex" },
+    { "name": "calibratedMaxHR" },
+    { "name": "calibratedRestHR" },
+    { "name": "decouplePct" },
+    { "name": "efficiencyFactor" },
+    { "name": "vam" },
+    { "name": "cadenceEfficiency" },
+    { "name": "hrRecoveryRate" },
+    { "name": "cumulativeStress" }
+  ],
+  "template": [{ "name": "t.html" }, { "name": "t2.html" }, { "name": "t3.html" }, { "name": "t4.html" }]
+}

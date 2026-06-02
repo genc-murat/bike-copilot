@@ -1,0 +1,39 @@
+<uiView>
+  <div id="suuntoplus">
+    <div class="cm-fg" style="width:100%;height:10%;top:8%;">
+      <div class="sp-t-s p-hc" style="top:calc(50% - 50%e);">
+        <eval input="/Zapp/{zapp_index}/Output/enduranceStatus" outputFormat="Text" default="STABLE"/>
+      </div>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(35% - 50%e);left:calc(16% - 50%e);" optional>
+      <!-- 0=OFF 1=CLIMB -->⛰<eval input="/Zapp/{zapp_index}/Output/climbDetected" outputFormat="Text" default="0"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(35% - 50%e);left:calc(50% - 50%e);" optional>
+      <!-- 0=STEADY 1=GOOD 2=MOD 3=ERRATIC -->◇<eval input="/Zapp/{zapp_index}/Output/pacingIndex" outputFormat="Text" default="2"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(35% - 50%e);left:calc(84% - 50%e);" optional>
+      %<eval input="/Zapp/{zapp_index}/Output/climbGradient" outputFormat="Text" default="0"/>
+    </div>
+    <div class="cm-mid sp-t-s f-num" style="top:calc(52% - 50%e);left:calc(50% - 50%e);" optional>
+      <eval input="/Zapp/{zapp_index}/Output/totalAscent" outputFormat="Text" default="0"/>m
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(68% - 50%e);left:calc(25% - 50%e);" optional>
+      💧<eval input="/Zapp/{zapp_index}/Output/fuelWaterTimer" outputFormat="Text" default="20"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(68% - 50%e);left:calc(75% - 50%e);" optional>
+      🍚<eval input="/Zapp/{zapp_index}/Output/fuelCarbsTimer" outputFormat="Text" default="60"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(78% - 50%e);left:calc(50% - 50%e);" optional>
+      HR <eval input="/Zapp/{zapp_index}/Output/calibratedMaxHR" outputFormat="Text" default="185"/>
+    </div>
+    <div class="cm-bg" style="width:92%;left:4%;height:12%;top:calc(86% - 50%e);">
+      <div class="sp-t-s p-hc" style="top:calc(40% - 50%e);">
+        <!-- 24=HR CAL 25=EFF LOW 26=CAD HIGH 27=VAM LOW
+             28=EFF GOOD 29=CAD GOOD 30=REC GOOD 31=REC POOR
+             32=THERMAL 33=SWEAT 34=PERF DROP 35=REC NEED -->
+        <eval input="/Zapp/{zapp_index}/Output/recommendation" outputFormat="Text" default="0"/>
+      </div>
+      <div class="sp-t-s p-hc" style="top:calc(80% - 50%e);">○ ● ○ ○</div>
+    </div>
+  </div>
+</uiView>

@@ -1,0 +1,45 @@
+<uiView>
+  <div id="suuntoplus">
+    <div class="cm-fg" style="width:100%;height:10%;top:8%;">
+      <div class="sp-t-s p-hc" style="top:calc(50% - 50%e);">
+        <eval input="/Zapp/{zapp_index}/Output/enduranceStatus" outputFormat="Text" default="STABLE"/>
+      </div>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(22% - 50%e);left:calc(50% - 50%e);">DRIFT</div>
+    <div class="cm-mid sp-t-s" style="top:calc(35% - 50%e);left:calc(14% - 50%e);">♥</div>
+    <div class="cm-mid sp-d-s f-num" style="top:calc(35% - 50%e);left:calc(30% - 50%e);" optional>
+      <eval input="/Zapp/{zapp_index}/Output/currentHR" outputFormat="Text" default="--"/>
+    </div>
+    <div class="cm-mid sp-d-s" style="top:calc(35% - 50%e);left:calc(50% - 50%e);" optional>
+      <eval input="/Zapp/{zapp_index}/Output/cardiacDrift" outputFormat="Text" default="0"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(52% - 50%e);left:calc(25% - 50%e);" optional>
+      💧<eval input="/Zapp/{zapp_index}/Output/fuelWaterTimer" outputFormat="Text" default="20"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(52% - 50%e);left:calc(75% - 50%e);" optional>
+      🍚<eval input="/Zapp/{zapp_index}/Output/fuelCarbsTimer" outputFormat="Text" default="60"/>
+    </div>
+    <div class="cm-mid sp-t-s f-num" style="top:calc(68% - 50%e);left:calc(50% - 50%e);" optional>
+      STR <eval input="/Zapp/{zapp_index}/Output/rideStress" outputFormat="Text" default="0"/>
+    </div>
+    <div class="cm-mid sp-t-s" style="top:calc(78% - 50%e);left:calc(50% - 50%e);" optional>
+      HR <eval input="/Zapp/{zapp_index}/Output/calibratedMaxHR" outputFormat="Text" default="185"/>
+    </div>
+    <div class="cm-bg" style="width:92%;left:4%;height:12%;top:calc(86% - 50%e);">
+      <div class="sp-t-s p-hc" style="top:calc(40% - 50%e);">
+        <!-- 0=RIDE ON 1=DRINK 2=EAT 3=DRINK+EAT 4=SLOW DOWN 5=DRIFT!
+             6=FUEL! 7=EASE PACE 8=CLIMB EASIER 9=DRIFT UP 10=DRIFT MOD
+             11=STEEP 12=CLIMB 13=GRADIENT 14=WARM UP 15=GOOD PACE
+             16=STRONG 17=PACING 18=COMPLETE 19=WARM UP
+             20=PACE EFFICIENCY! 21=EFFICIENCY DROP 22=ERRATIC PACE
+             23=PACE UNSTEADY 24=HR CALIBRATED
+             25=EFFICIENCY LOW 26=CADENCE HIGH 27=VAM LOW
+             28=EFFICIENCY GOOD 29=CADENCE GOOD
+             30=HR RECOVERY GOOD 31=RECOVERY POOR 32=THERMAL LOAD
+             33=SWEAT LOSS 34=PERFORMANCE DROP 35=RECOVERY NEEDED -->
+        <eval input="/Zapp/{zapp_index}/Output/recommendation" outputFormat="Text" default="0"/>
+      </div>
+      <div class="sp-t-s p-hc" style="top:calc(80% - 50%e);">● ○ ○ ○</div>
+    </div>
+  </div>
+</uiView>
